@@ -81,10 +81,12 @@ pub async fn monitor(
 
                                     let readable = to_human(event.value, decimals)?;
                                     log::debug!(
-                                        "🚨 Incoming transfer from From: {:?} | Amount: {} USDT | Amount raw: {} USDT",
+                                        "🚨 Incoming transfer from: {:?} | Amount: {} {} | Amount raw: {} {}",
                                         event.from,
                                         readable,
-                                        event.value.to_string()
+                                        symbol,
+                                        event.value,
+                                        symbol
                                     );
 
                                     match tx.send(IncomingTransfer {
@@ -176,10 +178,12 @@ pub async fn monitor_ws(
 
                                 let readable = to_human(event.value, decimals)?;
                                 log::debug!(
-                                    "🚨 Incoming transfer from From: {:?} | Amount: {} USDT | Amount raw: {} USDT",
+                                    "🚨 Incoming transfer from: {:?} | Amount: {} {} | Amount raw: {} {}",
                                     event.from,
                                     readable,
-                                    event.value.to_string()
+                                    symbol,
+                                    event.value,
+                                    symbol
                                 );
 
                                 match tx.send(IncomingTransfer {
